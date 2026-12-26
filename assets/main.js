@@ -320,9 +320,10 @@
     h += '<p class="text-xs font-medium tracking-widest text-[#8A8378]">检验掌握情况</p>';
     h += '<h1 class="mt-1 text-[22px] font-bold text-[#1F2933]">测验中心</h1>';
     h += '<p class="mt-1 text-sm text-[#6B7280]">选好分册，做单元测验、全册总测验或错词复习</p>';
-    h += '<div class="mt-4 flex gap-2 overflow-x-auto pb-1">';
+    h += '<div class="mt-4 grid grid-cols-4 gap-2">';
     VOLUMES.forEach(function (vo) {
-      h += '<button type="button" data-act="hub-volume" data-id="' + esc(vo.id) + '" class="shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition active:scale-95 ' + (vo.id === v.id ? 'bg-[#1F2933] text-white' : 'border border-[#E7E2DA] bg-white text-[#6B7280]') + '">' + esc(vo.label) + '</button>';
+      var short = String(vo.label || '').replace('年级', '').replace('册', '');
+      h += '<button type="button" data-act="hub-volume" data-id="' + esc(vo.id) + '" class="rounded-xl py-2 text-center text-[13px] font-semibold transition active:scale-95 ' + (vo.id === v.id ? 'bg-[#1F2933] text-white shadow-[0_2px_6px_rgba(31,41,51,0.2)]' : 'border border-[#E7E2DA] bg-white text-[#6B7280]') + '">' + esc(short) + '</button>';
     });
     h += '</div>';
     h += '<div class="mt-4 rounded-2xl border border-[#E7E2DA] bg-white p-4"><div class="flex items-center justify-between"><div><p class="text-[15px] font-bold text-[#1F2933]">' + esc(v.label) + '</p><p class="mt-0.5 text-[11px] text-[#9A9386]">' + esc(v.version) + ' · ' + esc(v.note) + '</p></div><span class="material-icons text-[22px] text-[#8A8378]">quiz</span></div></div>';
