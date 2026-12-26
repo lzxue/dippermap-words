@@ -91,17 +91,19 @@
   function hasVoice(word) { return !!AUDIO[String(word || '').toLowerCase()]; }
   function speak(word) {
     var ref = AUDIO[String(word || '').toLowerCase()];
-    if (!ref || !ref[0]) return false;
+    if (!ref) return false;
+    var fileName = Array.isArray(ref) ? ref[0] : ref;
+    if (!fileName) return false;
     try {
       if (!voiceEl) voiceEl = new Audio();
-      var file = './assets/audio/' + ref[0];
-      var start = ref[1] || 0;
+      var file = './assets/audio/' + fileName;
+      var start = Array.isArray(ref) ? (ref[1] || 0) : 0;
       var doPlay = function () {
         try { voiceEl.currentTime = start; } catch (e) { /* 忽略定位失败 */ }
         var p = voiceEl.play();
         if (p && typeof p.catch === 'function') p.catch(function () { /* 播放失败静默 */ });
       };
-      if (voiceEl.src.indexOf(ref[0]) === -1) {
+      if (voiceEl.src.indexOf(fileName) === -1) {
         voiceEl.src = file;
         voiceEl.addEventListener('loadedmetadata', function h() {
           voiceEl.removeEventListener('loadedmetadata', h);
