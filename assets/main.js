@@ -320,10 +320,17 @@
     h += '<p class="text-xs font-medium tracking-widest text-[#8A8378]">检验掌握情况</p>';
     h += '<h1 class="mt-1 text-[22px] font-bold text-[#1F2933]">测验中心</h1>';
     h += '<p class="mt-1 text-sm text-[#6B7280]">选好分册，做单元测验、全册总测验或错词复习</p>';
-    h += '<div class="mt-4 grid grid-cols-4 gap-2">';
-    VOLUMES.forEach(function (vo) {
-      var short = String(vo.label || '').replace('年级', '').replace('册', '');
-      h += '<button type="button" data-act="hub-volume" data-id="' + esc(vo.id) + '" class="rounded-xl py-2 text-center text-[13px] font-semibold transition active:scale-95 ' + (vo.id === v.id ? 'bg-[#1F2933] text-white shadow-[0_2px_6px_rgba(31,41,51,0.2)]' : 'border border-[#E7E2DA] bg-white text-[#6B7280]') + '">' + esc(short) + '</button>';
+    h += '<div class="mt-4 grid grid-cols-2 gap-3">';
+    GRADES.forEach(function (g) {
+      var vols = VOLUMES.filter(function (vo) { return vo.grade === g.grade; });
+      h += '<div class="rounded-2xl border border-[#E7E2DA] bg-white p-4 shadow-[0_1px_2px_rgba(31,41,51,0.04)]">';
+      h += '<div class="flex items-center gap-2"><span class="material-icons text-[22px] text-[#4A7C6F]">' + g.icon + '</span><div><p class="text-[15px] font-bold text-[#1F2933]">' + esc(g.label) + '</p><p class="text-[11px] text-[#9A9386]">' + esc(g.desc) + '</p></div></div>';
+      h += '<div class="mt-3 flex flex-col gap-2">';
+      vols.forEach(function (vo) {
+        var sel = vo.id === v.id;
+        h += '<button type="button" data-act="hub-volume" data-id="' + esc(vo.id) + '" class="flex items-center justify-between rounded-xl px-3 py-2.5 text-left transition active:scale-[0.98] ' + (sel ? 'border border-[#4A7C6F] bg-[#EFF7F2]' : 'bg-[#F4F1EA] active:bg-[#ECE7DC]') + '"><span class="text-[13px] font-semibold ' + (sel ? 'text-[#4A7C6F]' : 'text-[#1F2933]') + '">' + esc(vo.term) + '</span><span class="material-icons text-[16px] ' + (sel ? 'text-[#4A7C6F]' : 'text-[#8A8378]') + '">' + (sel ? 'check_circle' : 'chevron_right') + '</span></button>';
+      });
+      h += '</div></div>';
     });
     h += '</div>';
     h += '<div class="mt-4 rounded-2xl border border-[#E7E2DA] bg-white p-4"><div class="flex items-center justify-between"><div><p class="text-[15px] font-bold text-[#1F2933]">' + esc(v.label) + '</p><p class="mt-0.5 text-[11px] text-[#9A9386]">' + esc(v.version) + ' · ' + esc(v.note) + '</p></div><span class="material-icons text-[22px] text-[#8A8378]">quiz</span></div></div>';
